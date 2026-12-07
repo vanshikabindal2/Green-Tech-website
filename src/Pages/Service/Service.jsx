@@ -422,9 +422,9 @@ const Service = () => {
                     {service.tag}
                   </span>
 
-                  <div className="gt-image-icon">
+                  {/* <div className="gt-image-icon">
                     {service.icon}
-                  </div>
+                  </div> */}
                 </div>
 
                 <div className="gt-service-content">

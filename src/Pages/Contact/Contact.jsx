@@ -199,89 +199,103 @@ const Contact = () => {
         </div>
 
         {/* ---------- Right: form ---------- */}
-        <div className="contact-card">
-          <form onSubmit={handleSubmit} noValidate ref={formRef}>
-            <div className="field">
-              <label htmlFor="requirement">Describe your requirement</label>
-              <textarea
-                id="requirement"
-                name="requirement"
-                className="input"
-                rows={4}
-                placeholder="I would like to..."
-                value={form.requirement}
-                onChange={handleChange}
-              />
-            </div>
+        {/* ---------- Right: form ---------- */}
+<div className="contact-card">
+  <form onSubmit={handleSubmit} noValidate ref={formRef}>
 
-            <div className={`field ${errors.phone ? "has-error" : ""}`}>
-              <label htmlFor="phone">
-                Phone <span aria-hidden="true">*</span>
-              </label>
-              <div className="phone-row">
-                <span className="phone-code">IN +91</span>
-                <input
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                  inputMode="numeric"
-                  className="input"
-                  placeholder="Enter your number"
-                  value={form.phone}
-                  onChange={handleChange}
-                  aria-required="true"
-                  aria-invalid={!!errors.phone}
-                  aria-describedby={errors.phone ? "phone-error" : undefined}
-                />
-              </div>
-              {errors.phone && (
-                <p className="error" id="phone-error" role="alert">
-                  {errors.phone}
-                </p>
-              )}
-            </div>
+    {/* Name - First */}
+    <div className={`field ${errors.name ? "has-error" : ""}`}>
+      <label htmlFor="name">Name <span aria-hidden="true">*</span></label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        className="input"
+        placeholder="Enter your name"
+        value={form.name}
+        onChange={handleChange}
+        aria-required="true"
+        aria-invalid={!!errors.name}
+        aria-describedby={errors.name ? "name-error" : undefined}
+      />
+      {errors.name && (
+        <p className="error" id="name-error" role="alert">
+          {errors.name}
+        </p>
+      )}
+    </div>
 
-            <div className={`field ${errors.name ? "has-error" : ""}`}>
-              <label htmlFor="name">Name</label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                className="input"
-                placeholder="Enter your name"
-                value={form.name}
-                onChange={handleChange}
-                aria-invalid={!!errors.name}
-                aria-describedby={errors.name ? "name-error" : undefined}
-              />
-              {errors.name && (
-                <p className="error" id="name-error" role="alert">
-                  {errors.name}
-                </p>
-              )}
-            </div>
+    {/* Phone - Second */}
+    <div className={`field ${errors.phone ? "has-error" : ""}`}>
+      <label htmlFor="phone">
+        Phone <span aria-hidden="true">*</span>
+      </label>
 
-            <button type="submit" className="submit-btn" disabled={status === "sending"}>
-              {status === "sending" ? "Sending..." : "Submit"}
-            </button>
+      <div className="phone-row">
+        <span className="phone-code">IN +91</span>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          inputMode="numeric"
+          className="input"
+          placeholder="Enter your number"
+          value={form.phone}
+          onChange={handleChange}
+          aria-required="true"
+          aria-invalid={!!errors.phone}
+          aria-describedby={errors.phone ? "phone-error" : undefined}
+        />
+      </div>
 
-            {errors.form && (
-              <p className="error center" role="alert">
-                {errors.form}
-              </p>
-            )}
+      {errors.phone && (
+        <p className="error" id="phone-error" role="alert">
+          {errors.phone}
+        </p>
+      )}
+    </div>
 
-            {status === "success" && (
-              <p className="contact-success" role="status">
-                <FiCheckCircle aria-hidden="true" /> Thanks! We'll call you within 24 hours.
-              </p>
-            )}
+    {/* Requirement - Third */}
+    <div className="field">
+      <label htmlFor="requirement">Describe your requirement</label>
+      <textarea
+        id="requirement"
+        name="requirement"
+        className="input"
+        rows={4}
+        placeholder="I would like to..."
+        value={form.requirement}
+        onChange={handleChange}
+      />
+    </div>
 
-            <p className="privacy">
-              We'll respond within 24 hours. Your privacy is important to us.
-            </p>
-          </form>
-        </div>
+    <button
+      type="submit"
+      className="submit-btn"
+      disabled={status === "sending"}
+    >
+      {status === "sending" ? "Sending..." : "Submit"}
+    </button>
+
+    {errors.form && (
+      <p className="error center" role="alert">
+        {errors.form}
+      </p>
+    )}
+
+    {status === "success" && (
+      <p className="contact-success" role="status">
+        <FiCheckCircle aria-hidden="true" />
+        Thanks! We'll call you within 24 hours.
+      </p>
+    )}
+
+    <p className="privacy">
+      We'll respond within 24 hours. Your privacy is important to us.
+    </p>
+
+  </form>
+</div>
       </div>
     </section>
   );

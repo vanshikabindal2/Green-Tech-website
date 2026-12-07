@@ -141,7 +141,7 @@ const products = [
     name: "Vertical Outdoor Wall",
     image: outdoorwall,
     description:
-      "Bio-felt outdoor wall with live plants, weather-resistant frame and drip irrigation system.",
+      "Bio-felt outdoor living green wall with lush plants, weather-resistant frame and automated drip irrigation system.",
     price: "₹850",
     unit: "per sq ft",
   },
@@ -150,7 +150,7 @@ const products = [
     name: "Bio Wall Service",
     image: greenwall,
     description:
-      "End-to-end bio wall design, installation and annual maintenance services.",
+      "Complete bio wall design, professional installation, regular plant care and annual maintenance services for outdoor spaces.",
     price: "₹1,200",
     unit: "per sq ft",
   },
@@ -159,7 +159,7 @@ const products = [
     name: "Vertical Indoor Wall Garden",
     image: indoorwall,
     description:
-      "Premium indoor vertical garden with natural plants and integrated LED grow lights.",
+      "Premium indoor vertical garden featuring natural plants, integrated LED grow lights, and elegant modern design for interiors.",
     price: "₹950",
     unit: "per sq ft",
   },
@@ -168,7 +168,7 @@ const products = [
     name: "PVC Planter Vertical Garden",
     image: pvcplanter,
     description:
-      "Modular PVC pots on wire frame, lightweight, easy to install and maintain.",
+      "Modular PVC pots mounted on durable wire frames, offering lightweight structure, easy installation, simple maintenance and flexible arrangements.",
     price: "₹450",
     unit: "per sq ft",
   },
@@ -177,7 +177,7 @@ const products = [
     name: "Bio Wall Panel Set",
     image: biopanel,
     description:
-      "Pre-planted modular bio panels. Plug-and-play installation, ready in hours.",
+      "Pre-planted modular bio panels offering quick plug-and-play installation, effortless setup, and beautiful green walls ready within hours.",
     price: "₹1,400",
     unit: "per panel (2x2 ft)",
   },
@@ -186,7 +186,7 @@ const products = [
     name: "Artificial Grass Wall",
     image: artificialgrass,
     description:
-      "Zero-maintenance UV-stable artificial grass walls with optional flower accents.",
+      "Zero-maintenance artificial grass walls featuring UV-stable materials, optional decorative flower accents, and long-lasting greenery for modern spaces.",
     price: "₹180",
     unit: "per sq ft",
   },
@@ -195,7 +195,7 @@ const products = [
     name: "Green Wall (Facade)",
     image: herowall,
     description:
-      "Large-format exterior facade green walls with automated irrigation & drainage.",
+      "Large-format exterior facade green walls featuring automated irrigation, efficient drainage, durable materials, and sustainable greenery solutions.",
     price: "₹1,350",
     unit: "per sq ft",
   },
@@ -204,7 +204,7 @@ const products = [
     name: "Terrace Garden Service",
     image: terracegarden,
     description:
-      "Turnkey terrace garden design — waterproofing, planters, plants and lighting.",
+      "Complete turnkey terrace garden solutions including waterproofing, premium planters, lush plants, decorative lighting, and professional installation services.",
     price: "₹350",
     unit: "per sq ft",
   },

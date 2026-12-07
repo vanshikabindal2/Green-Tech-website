@@ -1,6 +1,5 @@
-
 /* =========================================
-   GREEN TECH - SERVICES PAGE
+   GREEN TECH - SERVICES PAGE (COMPACT)
 ========================================= */
 
 .gt-services {
@@ -18,7 +17,7 @@
 .gt-service-hero {
   position: relative;
   text-align: center;
-  padding: 75px 20px 65px;
+  padding: 30px 20px 35px;
   background:
     radial-gradient(circle at 10% 20%, #e2f8e7 0%, transparent 30%),
     radial-gradient(circle at 90% 40%, #e5f2ff 0%, transparent 28%),
@@ -73,10 +72,10 @@
 .gt-service-hero h1 {
   font-size: clamp(38px, 5vw, 66px);
   font-weight: 850;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -2px;
   color: #111827;
-  margin: 27px 0 20px;
+  margin: 15px 0 12px;
   position: relative;
 }
 
@@ -104,7 +103,7 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 17px;
-  margin: 55px auto 0;
+  margin: 28px auto 0;
   position: relative;
   max-width: 1050px;
 }
@@ -120,11 +119,17 @@
   align-items: center;
   border: 1px solid transparent;
   transition: all 0.3s ease;
-  cursor: default;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .gt-category-card:hover {
   transform: translateY(-8px);
+}
+
+.gt-category-card.active {
+  box-shadow: 0 8px 20px rgba(29, 65, 39, 0.15);
+  transform: translateY(-4px);
 }
 
 .gt-category-icon {
@@ -136,7 +141,7 @@
   align-items: center;
   font-size: 30px;
   margin-bottom: 12px;
-  background: rgba(255,255,255,0.8);
+  background: rgba(255, 255, 255, 0.8);
 }
 
 .gt-category-card h4 {
@@ -149,50 +154,20 @@
 
 /* CATEGORY COLORS */
 
-.cat-green {
-  background: #ddf5e2;
-  border-color: #b8e6c1;
-}
+.cat-green { background: #ddf5e2; border-color: #b8e6c1; }
+.cat-green .gt-category-icon { background: #b8e8c0; }
 
-.cat-green .gt-category-icon {
-  background: #b8e8c0;
-}
+.cat-blue { background: #e4efff; border-color: #c9ddfa; }
+.cat-blue .gt-category-icon { background: #c7dcff; }
 
-.cat-blue {
-  background: #e4efff;
-  border-color: #c9ddfa;
-}
+.cat-purple { background: #f1eaff; border-color: #dfd0ff; }
+.cat-purple .gt-category-icon { background: #e0d1ff; }
 
-.cat-blue .gt-category-icon {
-  background: #c7dcff;
-}
+.cat-cyan { background: #e1f7f7; border-color: #c1e9e9; }
+.cat-cyan .gt-category-icon { background: #bde9e9; }
 
-.cat-purple {
-  background: #f1eaff;
-  border-color: #dfd0ff;
-}
-
-.cat-purple .gt-category-icon {
-  background: #e0d1ff;
-}
-
-.cat-cyan {
-  background: #e1f7f7;
-  border-color: #c1e9e9;
-}
-
-.cat-cyan .gt-category-icon {
-  background: #bde9e9;
-}
-
-.cat-orange {
-  background: #fff0dd;
-  border-color: #f8dfbd;
-}
-
-.cat-orange .gt-category-icon {
-  background: #ffdfb0;
-}
+.cat-orange { background: #fff0dd; border-color: #f8dfbd; }
+.cat-orange .gt-category-icon { background: #ffdfb0; }
 
 /* =========================================
    PRODUCT SECTION
@@ -202,14 +177,14 @@
   max-width: 1320px;
   width: 91%;
   margin: 0 auto;
-  padding: 65px 0 85px;
+  padding: 35px 0 50px;
 }
 
 .gt-products-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 35px;
+  margin-bottom: 22px;
   gap: 20px;
 }
 
@@ -264,7 +239,7 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 20px;
-  align-items: stretch;
+  align-items: start;
 }
 
 /* =========================================
@@ -286,43 +261,21 @@
 .gt-service-card:hover {
   transform: translateY(-9px);
   box-shadow: 0 15px 32px rgba(29, 65, 39, 0.14);
+  border-color: var(--accent);
 }
 
 /* DIFFERENT CARD COLORS */
 
-.gt-service-card.mint {
-  --accent: #68ae76;
-  --soft: #e9f7ec;
-}
-
-.gt-service-card.peach {
-  --accent: #df9660;
-  --soft: #fff0e5;
-}
-
-.gt-service-card.blue {
-  --accent: #549bb9;
-  --soft: #e6f4fa;
-}
-
-.gt-service-card.purple {
-  --accent: #9276bd;
-  --soft: #f1eafd;
-}
-
-.gt-service-card.yellow {
-  --accent: #d5a342;
-  --soft: #fff7df;
-}
-
-.gt-service-card:hover {
-  border-color: var(--accent);
-}
+.gt-service-card.mint   { --accent: #68ae76; --soft: #e9f7ec; }
+.gt-service-card.peach  { --accent: #df9660; --soft: #fff0e5; }
+.gt-service-card.blue   { --accent: #549bb9; --soft: #e6f4fa; }
+.gt-service-card.purple { --accent: #9276bd; --soft: #f1eafd; }
+.gt-service-card.yellow { --accent: #d5a342; --soft: #fff7df; }
 
 /* IMAGE */
 
 .gt-service-image {
-  height: 175px;
+  height: 150px;
   position: relative;
   overflow: hidden;
   background: var(--soft);
@@ -344,7 +297,7 @@
   position: absolute;
   top: 13px;
   left: 12px;
-  background: rgba(255,255,255,0.94);
+  background: rgba(255, 255, 255, 0.94);
   color: var(--accent);
   padding: 7px 10px;
   border-radius: 30px;
@@ -360,61 +313,76 @@
   height: 42px;
   width: 42px;
   border-radius: 14px;
-  background: rgba(255,255,255,0.94);
+  background: rgba(255, 255, 255, 0.94);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 22px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* CONTENT */
+.gt-image-icon:empty {
+  display: none;
+}
 
-.gt-service-content {
-  padding: 18px 16px 17px;
+/* CONTENT (global h2/h3 styles ko override karne ke liye !important) */
+
+.gt-service-card .gt-service-content {
+  padding: 12px 14px 14px !important;
   display: flex;
   flex-direction: column;
-  flex: 1;
+  gap: 0 !important;
 }
 
-.gt-service-content h3 {
-  font-size: 16px;
+.gt-service-card .gt-service-content h3 {
+  font-size: 15px;
   font-weight: 800;
-  line-height: 1.45;
   color: #1d2939;
-  min-height: 46px;
-  margin: 0 0 12px;
+  margin: 0 0 8px !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  line-height: 1.3 !important;
 }
 
 /* PRICE */
 
-.gt-price-area {
+.gt-service-card .gt-price-area {
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid #e8eee8;
   border-bottom: 1px solid #e8eee8;
-  padding: 12px 0;
+  margin: 0 !important;
+  padding: 6px 0 !important;
 }
 
-.gt-price-label {
+.gt-service-card .gt-price-label {
+  display: block;
   font-size: 10px;
   color: #94a3b8;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  line-height: 1.2 !important;
+  margin: 0 !important;
 }
 
-.gt-price-area h2 {
-  font-size: 24px;
+.gt-service-card .gt-price-area h2 {
+  font-size: 22px;
   font-weight: 850;
   color: var(--accent);
-  margin: 3px 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
 }
 
-.gt-price-unit {
+.gt-service-card .gt-price-unit {
+  display: block;
   font-size: 11px;
   color: #94a3b8;
+  line-height: 1.2 !important;
+  margin: 0 !important;
 }
 
 .gt-price-icon {
@@ -432,21 +400,22 @@
 
 /* DETAILS */
 
-.gt-service-details {
+.gt-service-card .gt-service-details {
   display: flex;
   flex-direction: column;
-  gap: 11px;
-  padding: 16px 0;
-  flex: 1;
+  flex: none;
+  gap: 6px !important;
+  padding: 10px 0 !important;
 }
 
-.gt-detail-box {
+.gt-service-card .gt-detail-box {
   display: flex;
   gap: 10px;
   align-items: center;
   background: #f8faf8;
   border-radius: 10px;
-  padding: 10px 8px;
+  margin: 0 !important;
+  padding: 6px 8px !important;
 }
 
 .gt-detail-box > span {
@@ -464,23 +433,37 @@
 .gt-detail-box div {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   min-width: 0;
 }
 
-.gt-detail-box small {
+.gt-service-card .gt-detail-box small {
   font-size: 10px;
   color: #94a3b8;
   font-weight: 600;
+  margin: 0 !important;
+  line-height: 1.25 !important;
 }
 
-.gt-detail-box strong {
+.gt-service-card .gt-detail-box strong {
   font-size: 11px;
   color: #334155;
-  line-height: 1.4;
+  margin: 0 !important;
+  line-height: 1.25 !important;
 }
 
 /* QUOTE BUTTON */
+
+.gt-quote-link {
+  text-decoration: none !important;
+  display: block;
+  width: 100%;
+  margin-top: 0;
+}
+
+.gt-quote-link:hover {
+  text-decoration: none !important;
+}
 
 .gt-quote-button {
   width: 100%;
@@ -496,6 +479,7 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
+  text-decoration: none !important;
   transition: all 0.3s ease;
 }
 
@@ -506,6 +490,28 @@
 
 .gt-quote-button span {
   font-size: 18px;
+  text-decoration: none !important;
+}
+
+/* NO PRODUCTS */
+
+.gt-no-products {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 20px;
+  background: #ffffff;
+  border: 1px dashed #cfe0d2;
+  border-radius: 18px;
+}
+
+.gt-no-products h3 {
+  margin: 0 0 8px;
+  color: #263c2c;
+}
+
+.gt-no-products p {
+  margin: 0;
+  color: #647b69;
 }
 
 /* =========================================
@@ -513,7 +519,7 @@
 ========================================= */
 
 .gt-service-bottom {
-  margin-top: 60px;
+  margin-top: 35px;
   padding: 25px 30px;
   border-radius: 20px;
   background: linear-gradient(110deg, #e1f5e5, #e8f7f5, #eaf2ff);
@@ -581,13 +587,13 @@
   }
 
   .gt-service-image {
-    height: 190px;
+    height: 160px;
   }
 }
 
 @media (max-width: 768px) {
   .gt-service-hero {
-    padding: 60px 18px 50px;
+    padding: 25px 18px 30px;
   }
 
   .gt-service-hero h1 {
@@ -600,7 +606,7 @@
 
   .gt-category-list {
     gap: 12px;
-    margin-top: 35px;
+    margin-top: 25px;
   }
 
   .gt-category-card {
@@ -610,7 +616,7 @@
 
   .gt-service-products {
     width: 92%;
-    padding: 50px 0;
+    padding: 30px 0 40px;
   }
 
   .gt-service-grid {
@@ -629,7 +635,7 @@
 
 @media (max-width: 500px) {
   .gt-service-hero {
-    padding: 45px 15px;
+    padding: 25px 15px 30px;
   }
 
   .gt-service-hero h1 {
@@ -643,6 +649,7 @@
 
   .gt-category-list {
     gap: 10px;
+    margin-top: 22px;
   }
 
   .gt-category-card {
@@ -688,34 +695,29 @@
 
   .gt-service-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 18px;
   }
 
   .gt-service-image {
-    height: 220px;
+    height: 190px;
   }
 
-  .gt-service-content {
-    padding: 18px;
+  .gt-service-card .gt-service-content h3 {
+    font-size: 16px;
   }
 
-  .gt-service-content h3 {
-    font-size: 18px;
-    min-height: auto;
+  .gt-service-card .gt-price-area h2 {
+    font-size: 24px;
   }
 
-  .gt-price-area h2 {
-    font-size: 27px;
-  }
-
-  .gt-detail-box strong {
+  .gt-service-card .gt-detail-box strong {
     font-size: 12px;
   }
 
   .gt-service-bottom {
     flex-direction: column;
     align-items: flex-start;
-    margin-top: 35px;
+    margin-top: 30px;
   }
 
   .gt-service-bottom h3 {
@@ -728,75 +730,5 @@
 
   .gt-service-bottom button {
     width: 100%;
-  }
-}
-/* Remove Link underline */
-.gt-quote-link {
-  text-decoration: none !important;
-  display: block;
-  width: 100%;
-}
-
-.gt-quote-link:hover {
-  text-decoration: none !important;
-}
-
-/* Quote Button */
-.gt-quote-button {
-  text-decoration: none !important;
-  border: none;
-  cursor: pointer;
-}
-
-.gt-quote-button span {
-  text-decoration: none !important;
-}
-/* ===== GAP KAM KARNE KE LIYE ===== */
-
-/* Hero section: upar aur neeche ka padding */
-.gt-service-hero {
-  padding: 30px 20px 35px;       /* pehle 75px 20px 65px */
-}
-
-/* Heading ke upar/neeche */
-.gt-service-hero h1 {
-  margin: 15px 0 12px;           /* pehle 27px 0 20px */
-  line-height: 1.1;
-}
-
-/* Category cards ke upar */
-.gt-category-list {
-  margin-top: 28px;              /* pehle 55px */
-}
-
-/* Product section ka upar aur neeche ka padding */
-.gt-service-products {
-  padding: 35px 0 50px;          /* pehle 65px 0 85px */
-}
-
-.gt-products-heading {
-  margin-bottom: 22px;           /* pehle 35px */
-}
-
-/* Bottom CTA ke upar */
-.gt-service-bottom {
-  margin-top: 35px;              /* pehle 60px */
-}
-
-@media (max-width: 768px) {
-  .gt-service-hero {
-    padding: 25px 18px 30px;
-  }
-  .gt-service-products {
-    padding: 30px 0 40px;
-  }
-}
-
-@media (max-width: 500px) {
-  .gt-service-hero {
-    padding: 25px 15px 30px;
-  }
-  .gt-category-list {
-    margin-top: 22px;
   }
 }

@@ -262,9 +262,7 @@ const Footer = () => {
             <a className="big-phone" href="tel:+919990154546">
              (+91)-9990154546
             </a>
-            <a className="big-phone" href="tel:+919911303925">
-             (+91)-9911303925
-            </a>
+         
             <a className="mail-link" href="mailto:office.printextsolution@gmail.com">
               office.printextsolution@gmail.com
             </a>

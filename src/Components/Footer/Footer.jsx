@@ -615,11 +615,11 @@ const Footer = () => {
           <div className="footer-col footer-brand">
             <img src={logo} alt="GreenTech Solution logo" className="footer-logo" />
             <p>Transforming spaces with premium green wall solutions since 2015.</p>
-            <a className="big-phone" href="tel:+918043880537">
-              08043880537
+            <a className="big-phone" href="tel:+919990154546">
+             (+91)-9990154546
             </a>
-            <a className="mail-link" href="mailto:rajeshkumarparbhat@gmail.com">
-              rajeshkumarparbhat@gmail.com
+            <a className="mail-link" href="mailto:office.printextsolution@gmail.com">
+              office.printextsolution@gmail.com
             </a>
 
             <div className="social-icons">

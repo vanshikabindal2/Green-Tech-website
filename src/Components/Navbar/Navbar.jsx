@@ -56,12 +56,12 @@ const Navbar = () => {
             <FiPhone />
             <div>
               <strong>Call</strong>
-              <small>08043880537</small>
+              <small>09990154546</small>
             </div>
           </a>
 
           <a
-            href="mailto:rajeshkumarparbhat@gmail.com"
+            href="mailto:office.printextsolution@gmail.com"
             className="green-email-btn"
           >
             <FiMail />

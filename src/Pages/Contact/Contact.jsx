@@ -1,7 +1,3 @@
-
-
-
-
 import React, { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,9 +10,14 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const ADDRESS =
   "12 - B, KH No-34/24, Dilip Vihar, Nilothi Extt, Delhi, West New Delhi - 110041, Delhi, India";
-const EMAIL = "rajeshkumarparbhat@gmail.com";
-const PHONE_DISPLAY = "08043880537";
-const PHONE_LINK = "+918043880537";
+const EMAILS = [
+  "office.printextsolution@gmail.com",
+  "kumar.printextsolution@gmail.com", 
+];
+const PHONES = [
+  "(+91)-9990154546",
+  "(+91)-9911303925", 
+];
 const ACCESS_KEY = "c9ae9c54-fe80-41bd-9b0a-06c00131cb47"; // Web3Forms key
 
 const socials = [
@@ -149,9 +150,9 @@ const Contact = () => {
               <h3>Rajesh Kumar (Director)</h3>
               <p className="company">Green Tech Solution Private Limited</p>
               <address>{ADDRESS}</address>
-              <a className="link-accent" href={mapsUrl} target="_blank" rel="noreferrer">
+              {/* <a className="link-accent" href={mapsUrl} target="_blank" rel="noreferrer">
                 Get directions
-              </a>
+              </a> */}
             </div>
           </div>
 
@@ -161,9 +162,11 @@ const Contact = () => {
             </span>
             <div>
               <h3>Send email</h3>
-              <a className="link-accent" href={`mailto:${EMAIL}`}>
-                {EMAIL}
-              </a>
+              {EMAILS.map((email) => (
+                <a key={email} className="link-accent" href={`mailto:${email}`}>
+                  {email}
+                </a>
+              ))}
             </div>
           </div>
 
@@ -173,9 +176,11 @@ const Contact = () => {
             </span>
             <div>
               <h3>Call us</h3>
-              <a className="phone-link" href={`tel:${PHONE_LINK}`}>
-                {PHONE_DISPLAY}
-              </a>
+              {PHONES.map((phone) => (
+                <a key={phone} className="link-accent" href={`tel:+91${phone}`}>
+                  {phone}
+                </a>
+              ))}
             </div>
           </div>
 
@@ -198,7 +203,6 @@ const Contact = () => {
           </div>
         </div>
 
-        {/* ---------- Right: form ---------- */}
         {/* ---------- Right: form ---------- */}
 <div className="contact-card">
   <form onSubmit={handleSubmit} noValidate ref={formRef}>

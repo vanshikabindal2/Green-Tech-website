@@ -350,3 +350,9 @@ textarea.input {
     transition: none;
   }
 }
+.contact-block .link-accent {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}

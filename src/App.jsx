@@ -13,7 +13,7 @@ import Products from "./Pages/Products/Products";
 import Service from "./Pages/Service/Service";
 import Getquote from "./Pages/GetQuote/Getquote";
 import Gallery from "./Pages/Gallery/Gallery";
-
+import WhatsAppWidget from "./Components/WhatsAppWidget/WhatsAppWidget";
 function App() {
   const location = useLocation();
 
@@ -35,6 +35,7 @@ function App() {
       </Routes>
 
       <Footer />
+      <WhatsAppWidget/>
     </>
   );
 }

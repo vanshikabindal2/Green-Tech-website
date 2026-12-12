@@ -6,7 +6,7 @@ import { FiArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import "./Home.css";
 import About from "../About/About";
-
+import FAQ from '../FAQ/FAQ'
 import indoor1 from "../../assets/indoor1.jpg";
 import indoor2 from "../../assets/indoor2.png";
 import Products from "../Products/Products";
@@ -15,7 +15,7 @@ import Gallery from "../Gallery/Gallery";
 import Why from "../Why/Why";
 import Contact from "../Contact/Contact";
 import Popup from "../../Components/LeadPopup/Popup";
-
+import mistingbanner from '../../assets/mistingbanner.png'
 gsap.registerPlugin(useGSAP);
 
 const slides = [
@@ -28,6 +28,14 @@ const slides = [
     description:
       "Create stunning vertical gardens that bring life, beauty, and sustainability to any space. From residential to commercial installations.",
     feature: "Premium Bio Walls",
+  },
+  {
+  image:mistingbanner,
+tag: "🌿 Breathe Fresh, Live Better",
+title1: "Life Is Better With",
+title2: "Fresh Air & Comfort",
+description:"Beat the heat and enjoy a refreshing atmosphere with advanced misting technology that brings coolness to every space.",
+feature: "Advanced Misting Systems",
   },
   {
     // image: outdoorwall,
@@ -49,6 +57,7 @@ const slides = [
       "Discover premium green wall installations designed to make every space fresh, beautiful and sustainable.",
     feature: "Modern Green Gardens",
   },
+  
 ];
 
 const Home = () => {
@@ -226,6 +235,7 @@ const Home = () => {
       <Gallery />
       <Service />
       <Why />
+      <FAQ/>
       <Contact />
       <Popup />
     </>

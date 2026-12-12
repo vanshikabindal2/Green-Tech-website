@@ -147,7 +147,7 @@ const Contact = () => {
               <FiMapPin />
             </span>
             <div>
-              <h3>Rajesh Kumar (Director)</h3>
+              <h3>Rajesh Kumar / Ranjeet Singh (Director)</h3>
               <p className="company">Green Tech Solution Private Limited</p>
               <address>{ADDRESS}</address>
               {/* <a className="link-accent" href={mapsUrl} target="_blank" rel="noreferrer">

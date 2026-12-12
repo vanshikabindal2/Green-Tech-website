@@ -1,56 +1,108 @@
 import { useState } from "react";
 import { FaWhatsapp } from "react-icons/fa";
 
-// Yahan dono numbers daalo: 91 + 10 digit, bina space, + ya starting 0 ke
-const CONTACTS = [
-  { label: "Ranjeet Singh", number: "919990154546", display: "9990154546" },
-  { label: "Rajesh Kumar", number: "919911303925", display: "9911303925" },
+// number format: 91 + 10 digit (no space, no +, no 0)
+const contacts = [
+  { name: "Ranjeet Singh", phone: "9990154546" },
+  { name: "Rajesh Kumar", phone: "9911303925" },
 ];
 
-const MESSAGE = "Hello Green Tech, I want to know more about your services.";
+const message = encodeURIComponent(
+  "Hello Green Tech, I want to know more about your services."
+);
+
+const css = `
+.whatsapp {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  font-family: system-ui, sans-serif;
+}
+
+.whatsapp-box {
+  position: absolute;
+  right: 0;
+  bottom: 75px;
+  width: 270px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.whatsapp-title {
+  margin: 0;
+  padding: 14px 16px;
+  background: #3f8752;
+  color: #fff;
+  font-size: 16px;
+}
+
+.whatsapp-contact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: #222;
+  text-decoration: none;
+  border-bottom: 1px solid #eee;
+}
+
+.whatsapp-contact:hover {
+  background: #f1f8f3;
+}
+
+.whatsapp-contact svg {
+  color: #25d366;
+}
+
+.whatsapp-contact small {
+  display: block;
+  color: #666;
+}
+
+.whatsapp-button {
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+`;
 
 export default function WhatsAppWidget() {
-  const [open, setOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="wa">
-      <style>{`
-        .wa { position: fixed; right: 24px; bottom: 24px; z-index: 1000; font-family: system-ui, sans-serif; }
-        .wa-panel { position: absolute; right: 0; bottom: 76px; width: 280px; max-width: calc(100vw - 48px);
-          background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 32px rgba(20,60,35,.22);
-          animation: wa-in .2s ease-out; }
-        .wa-head { background: #3f8752; color: #fff; padding: 14px 16px; font-weight: 600; }
-        .wa-row { display: flex; align-items: center; gap: 12px; padding: 14px 16px; text-decoration: none; color: #16213a; }
-        .wa-row + .wa-row { border-top: 1px solid #e6eee8; }
-        .wa-row:hover { background: #eef6f0; }
-        .wa-row svg { color: #1fa855; flex-shrink: 0; }
-        .wa-row strong { display: block; font-size: 15px; }
-        .wa-row small { color: #5b6473; font-size: 13px; }
-        .wa-btn { width: 60px; height: 60px; border: 0; border-radius: 50%; background: #25d366; color: #fff;
-          display: grid; place-items: center; cursor: pointer; font-size: 30px;
-          box-shadow: 0 6px 18px rgba(0,0,0,.2); }
-        .wa-btn:focus-visible, .wa-row:focus-visible { outline: 3px solid #16213a; outline-offset: -3px; }
-        @keyframes wa-in { from { opacity: 0; transform: translateY(8px); } }
-        @media (prefers-reduced-motion: reduce) { .wa-panel { animation: none; } }
-      `}</style>
+    <div className="whatsapp">
+      <style>{css}</style>
 
-      {open && (
-        <div className="wa-panel">
-          <div className="wa-head">Chat with us on WhatsApp</div>
-          {CONTACTS.map((c) => (
+      {isOpen && (
+        <div className="whatsapp-box">
+          <h4 className="whatsapp-title">Chat with us on WhatsApp</h4>
+
+          {contacts.map((person) => (
             <a
-              key={c.label}
-              className="wa-row"
-              href={`https://wa.me/${c.number}?text=${encodeURIComponent(MESSAGE)}`}
+              key={person.phone}
+              className="whatsapp-contact"
+              href={`https://wa.me/91${person.phone}?text=${message}`}
               target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
+              rel="noreferrer"
+              onClick={() => setIsOpen(false)}
             >
               <FaWhatsapp size={28} />
-              <span>
-                <strong>{c.label}</strong>
-                <small>{c.display}</small>
-              </span>
+              <div>
+                <strong>{person.name}</strong>
+                <small>{person.phone}</small>
+              </div>
             </a>
           ))}
         </div>
@@ -58,12 +110,11 @@ export default function WhatsAppWidget() {
 
       <button
         type="button"
-        className="wa-btn"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        aria-label={open ? "Close WhatsApp options" : "Open WhatsApp options"}
+        className="whatsapp-button"
+        onClick={() => setIsOpen(!isOpen)}
+        aria-label="WhatsApp chat"
       >
-        {open ? "×" : <FaWhatsapp size={32} />}
+        {isOpen ? "×" : <FaWhatsapp />}
       </button>
     </div>
   );

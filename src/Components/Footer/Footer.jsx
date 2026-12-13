@@ -1,6 +1,3 @@
-
-
-
 import React, { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -183,6 +180,7 @@ const Footer = () => {
 
   return (
     <footer className="footer" ref={footerRef}>
+      {/* Upar wali chalti patti */}
       <div className="marquee" aria-hidden="true">
         <div className="marquee-track">
           {marqueeLoop.map((item, i) => (
@@ -195,6 +193,7 @@ const Footer = () => {
       </div>
 
       <div className="footer-container">
+        {/* Heading aur quote button */}
         <div className="footer-cta">
           <h2>
             <span className="cta-mask">
@@ -215,6 +214,7 @@ const Footer = () => {
           </div>
         </div>
 
+        {/* Bel wali divider line */}
         <svg className="vine" viewBox="0 0 1200 110" fill="none" aria-hidden="true">
           <path
             className="vine-path"
@@ -231,6 +231,7 @@ const Footer = () => {
           ))}
         </svg>
 
+        {/* Chaaron columns */}
         <div className="footer-grid">
           <div className="footer-col footer-brand">
             <img src={logo} alt="GreenTech Solution logo" className="footer-logo" />
@@ -343,6 +344,7 @@ const Footer = () => {
           <div className="wm-sub">Solution Pvt Ltd</div>
         </div>
 
+        {/* Copyright aur legal links */}
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} GreenTech Solution Private Limited. All rights reserved.</p>
 

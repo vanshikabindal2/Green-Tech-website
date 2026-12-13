@@ -167,24 +167,19 @@
 
 /* ---------- Logo aur contact ---------- */
 .footer-brand {
-   margin-top: -90px; 
+  margin-top: -90px; /* logo wale column ko upar uthane ke liye */
   background: var(--bg); /* logo ka blend isi ki wajah se sahi dikhta hai */
 }
 
-/* .footer-logo {
-  width: auto;
-  height: 120px;
-  filter: invert(1) hue-rotate(180deg) contrast(1.3);
-  mix-blend-mode: screen;
-} */
 .footer-logo {
   display: block;
-  margin-bottom: -30px; /* pehle -18px tha */
+  margin-bottom: -30px; /* logo aur text ke beech ka gap */
   width: auto;
   height: 120px;
   filter: invert(1) hue-rotate(180deg) contrast(1.3);
   mix-blend-mode: screen;
 }
+
 .footer-brand p {
   color: var(--muted);
   line-height: 1.7;
@@ -193,28 +188,23 @@
 }
 
 .big-phone {
-  display: block;
   font-weight: 700;
   font-size: 1.6rem;
   color: var(--text);
   text-decoration: none;
+  display: block;
   margin-bottom: 6px;
 }
 
-/* .mail-link {
-  color: var(--muted);
-  text-decoration: none;
-  word-break: break-word;
-  font-size: 0.95rem;
-} */
 .mail-link {
-  display: block; /* har email alag line par */
+  display: block;
   margin-bottom: 6px;
   color: var(--muted);
   text-decoration: none;
   word-break: break-word;
   font-size: 0.95rem;
 }
+
 .big-phone:hover,
 .mail-link:hover {
   color: var(--lime);
@@ -345,7 +335,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top:10px;
+  margin-top: 10px;
   font-family: "Fraunces", Georgia, serif;
   font-weight: 800;
   font-size: clamp(3.6rem, 14vw, 190px);
@@ -531,6 +521,11 @@
   .footer-brand,
   .footer-col:last-child {
     grid-column: 1 / -1;
+  }
+
+  /* chhoti screen par column upar na chadhe */
+  .footer-brand {
+    margin-top: 0;
   }
 }
 

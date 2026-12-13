@@ -1,16 +1,17 @@
 
+
+
 import React, { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { useGSAP } from "@gsap/react";
-import { FiArrowUp, FiArrowRight, FiArrowUpRight, FiCheckCircle } from "react-icons/fi";
+import { FiArrowRight, FiArrowUpRight, FiCheckCircle } from "react-icons/fi";
 import { FaInstagram, FaFacebookF, FaLinkedinIn } from "react-icons/fa";
 import "./Footer.css";
 
 import logo from "../../assets/logo.png";
 
-gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, useGSAP);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const marqueeItems = [
   "Wall Design",
@@ -21,6 +22,9 @@ const marqueeItems = [
   "Artificial Grass",
   "Support",
 ];
+
+// Loop bina gap ke chale, isliye list 4 baar repeat ki hai
+const marqueeLoop = [...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems];
 
 const quickLinks = [
   { label: "Products", href: "/products" },
@@ -37,16 +41,23 @@ const services = [
   { name: "Outdoor Cooling", href: "/service" },
 ];
 
-/* apne asli links daalna */
+const phones = [
+  { label: "(+91)-9990154546", number: "+919990154546" },
+  { label: "(+91)-9911303925", number: "+919911303925" },
+];
+
+const emails = ["office.printextsolution@gmail.com", "kumar.printextsolution@gmail.com"];
+
+// Yahan apne asli social links daalein
 const socials = [
   { name: "Instagram", href: "https://instagram.com", icon: FaInstagram },
   { name: "Facebook", href: "https://facebook.com", icon: FaFacebookF },
   { name: "LinkedIn", href: "https://linkedin.com/company", icon: FaLinkedinIn },
 ];
 
-const WORDMARK = "GreenTech".split("");
+const brandLetters = "GreenTech".split("");
 
-// Vine par patte: x, y, rotation
+// Vine ke patton ki position aur angle
 const leaves = [
   { x: 150, y: 38, r: -35 },
   { x: 310, y: 82, r: 150 },
@@ -62,15 +73,14 @@ const Footer = () => {
   const ctaBtnRef = useRef(null);
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
-  const [status, setStatus] = useState("idle"); // idle | sending | success
+  const [status, setStatus] = useState("idle"); // idle, sending, success
 
-  /* ---------------- GSAP ---------------- */
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // 1) Marquee: infinite loop, hover par slow
+        // Upar wali chalti patti, mouse laane par dheemi ho jaati hai
         const marquee = gsap.to(".marquee-track", {
           xPercent: -50,
           duration: 45,
@@ -78,17 +88,15 @@ const Footer = () => {
           repeat: -1,
         });
         const strip = footerRef.current.querySelector(".marquee");
-        const slow = () => gsap.to(marquee, { timeScale: 0.15, duration: 0.5 });
-        const fast = () => gsap.to(marquee, { timeScale: 1, duration: 0.5 });
-        strip.addEventListener("mouseenter", slow);
-        strip.addEventListener("mouseleave", fast);
+        const slowDown = () => gsap.to(marquee, { timeScale: 0.15, duration: 0.5 });
+        const speedUp = () => gsap.to(marquee, { timeScale: 1, duration: 0.5 });
+        strip.addEventListener("mouseenter", slowDown);
+        strip.addEventListener("mouseleave", speedUp);
 
-        // 2) Vine draw + patte pop
+        // Pehle vine banti hai, phir patte nikalte hain
         gsap.set(".vine-path", { strokeDasharray: 1, strokeDashoffset: 1 });
-        const vine = gsap.timeline({
-          scrollTrigger: { trigger: ".vine", start: "top 90%", once: true },
-        });
-        vine
+        gsap
+          .timeline({ scrollTrigger: { trigger: ".vine", start: "top 90%", once: true } })
           .to(".vine-path", { strokeDashoffset: 0, duration: 2.4, ease: "power2.inOut" })
           .from(
             ".vine-leaf",
@@ -96,7 +104,7 @@ const Footer = () => {
             0.4
           );
 
-        // 3) CTA reveal
+        // Heading aur button
         gsap
           .timeline({
             defaults: { ease: "power3.out" },
@@ -105,7 +113,7 @@ const Footer = () => {
           .from(".cta-line", { yPercent: 110, duration: 0.9, stagger: 0.12 })
           .from(".cta-extra", { y: 24, opacity: 0, duration: 0.7, stagger: 0.1 }, "-=0.4");
 
-        // 4) Columns
+        // Footer ke columns
         gsap.from(".footer-col", {
           y: 36,
           opacity: 0,
@@ -115,65 +123,37 @@ const Footer = () => {
           scrollTrigger: { trigger: ".footer-grid", start: "top 88%", once: true },
         });
 
-        // 5) Giant wordmark: har letter neeche se uthta hai
-        gsap.from(".wm-char span", {
-          yPercent: 110,
-          duration: 1.1,
-          stagger: 0.07,
-          ease: "power4.out",
-          scrollTrigger: { trigger: ".wordmark", start: "top 98%", once: true },
-        });
-
-        // 5b) GreenTech apne aap dark/lime hota rahe (wave loop, bina hover ke)
-        gsap
-          .timeline({
-            scrollTrigger: { trigger: ".wordmark", start: "top 98%", once: true },
-            delay: 1.8, // letters upar uthne ke baad shuru
-            repeat: -1,
-            yoyo: true,
-            repeatDelay: 0.8,
-          })
-          .to(".wm-char span", {
-            color: "#b8e063",
-            duration: 0.5,
-            stagger: 0.18,
-            ease: "sine.inOut",
-          });
-
         return () => {
-          strip.removeEventListener("mouseenter", slow);
-          strip.removeEventListener("mouseleave", fast);
+          strip.removeEventListener("mouseenter", slowDown);
+          strip.removeEventListener("mouseleave", speedUp);
         };
       });
 
-      // 6) Magnetic CTA button (sirf mouse devices par)
+      // Button mouse ki taraf khinchta hai (sirf mouse wale devices par)
       mm.add("(hover: hover) and (prefers-reduced-motion: no-preference)", () => {
         const btn = ctaBtnRef.current;
-        const move = (e) => {
-          const r = btn.getBoundingClientRect();
-          const x = (e.clientX - (r.left + r.width / 2)) * 0.35;
-          const y = (e.clientY - (r.top + r.height / 2)) * 0.35;
+
+        const follow = (e) => {
+          const box = btn.getBoundingClientRect();
+          const x = (e.clientX - (box.left + box.width / 2)) * 0.35;
+          const y = (e.clientY - (box.top + box.height / 2)) * 0.35;
           gsap.to(btn, { x, y, duration: 0.3, ease: "power2.out" });
         };
-        const leave = () =>
+        const reset = () =>
           gsap.to(btn, { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.35)" });
 
-        btn.addEventListener("mousemove", move);
-        btn.addEventListener("mouseleave", leave);
+        btn.addEventListener("mousemove", follow);
+        btn.addEventListener("mouseleave", reset);
+
         return () => {
-          btn.removeEventListener("mousemove", move);
-          btn.removeEventListener("mouseleave", leave);
+          btn.removeEventListener("mousemove", follow);
+          btn.removeEventListener("mouseleave", reset);
         };
       });
     },
     { scope: footerRef }
   );
 
-  const scrollToTop = () => {
-    gsap.to(window, { duration: 1, scrollTo: 0, ease: "power3.inOut" });
-  };
-
-  /* ---------------- Newsletter ---------------- */
   const handleSubscribe = async (e) => {
     e.preventDefault();
 
@@ -187,15 +167,15 @@ const Footer = () => {
     setStatus("sending");
 
     try {
-      // TODO: yahan apni newsletter API / Mailchimp / EmailJS call lagayein
-      await new Promise((r) => setTimeout(r, 800)); // demo delay
+      // TODO: yahan apni newsletter API lagayein. Abhi ye sirf demo delay hai.
+      await new Promise((resolve) => setTimeout(resolve, 800));
 
       setStatus("success");
       setEmail("");
       requestAnimationFrame(() => {
         gsap.from(".nl-success", { y: 10, opacity: 0, duration: 0.5, ease: "power2.out" });
       });
-    } catch (err) {
+    } catch {
       setStatus("idle");
       setError("Something went wrong. Please try again.");
     }
@@ -203,10 +183,9 @@ const Footer = () => {
 
   return (
     <footer className="footer" ref={footerRef}>
-      {/* Services marquee */}
       <div className="marquee" aria-hidden="true">
         <div className="marquee-track">
-          {[...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, i) => (
+          {marqueeLoop.map((item, i) => (
             <span key={i} className="marquee-item">
               {item}
               <i className="marquee-dot" />
@@ -216,7 +195,6 @@ const Footer = () => {
       </div>
 
       <div className="footer-container">
-        {/* CTA */}
         <div className="footer-cta">
           <h2>
             <span className="cta-mask">
@@ -237,35 +215,37 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Vine divider */}
         <svg className="vine" viewBox="0 0 1200 110" fill="none" aria-hidden="true">
           <path
             className="vine-path"
             pathLength="1"
             d="M0 58 C150 6 250 110 400 58 S650 6 800 58 S1050 110 1200 58"
           />
-          {leaves.map((l, i) => (
+          {leaves.map((leaf, i) => (
             <path
               key={i}
               className="vine-leaf"
               d="M0 0 C8 -14 26 -14 32 0 C26 14 8 14 0 0 Z"
-              transform={`translate(${l.x} ${l.y}) rotate(${l.r})`}
+              transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.r})`}
             />
           ))}
         </svg>
 
-        {/* Main grid */}
         <div className="footer-grid">
           <div className="footer-col footer-brand">
             <img src={logo} alt="GreenTech Solution logo" className="footer-logo" />
             <p>Transforming spaces with premium green wall solutions since 2015.</p>
-            <a className="big-phone" href="tel:+919990154546">
-             (+91)-9990154546
-            </a>
-         
-            <a className="mail-link" href="mailto:office.printextsolution@gmail.com">
-              office.printextsolution@gmail.com
-            </a>
+
+            {phones.map((phone) => (
+              <a key={phone.number} className="big-phone" href={`tel:${phone.number}`}>
+                {phone.label}
+              </a>
+            ))}
+            {emails.map((address) => (
+              <a key={address} className="mail-link" href={`mailto:${address}`}>
+                {address}
+              </a>
+            ))}
 
             <div className="social-icons">
               {socials.map(({ name, href, icon: Icon }) => (
@@ -286,11 +266,11 @@ const Footer = () => {
           <nav className="footer-col" aria-label="Quick links">
             <h4>Quick Links</h4>
             <ul>
-              {quickLinks.map((l) => (
-                <li key={l.label}>
-                  <a href={l.href} className="slide-link">
-                    <span>{l.label}</span>
-                    <span aria-hidden="true">{l.label}</span>
+              {quickLinks.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className="slide-link">
+                    <span>{link.label}</span>
+                    <span aria-hidden="true">{link.label}</span>
                   </a>
                 </li>
               ))}
@@ -300,10 +280,10 @@ const Footer = () => {
           <nav className="footer-col" aria-label="Our services">
             <h4>Services</h4>
             <ul>
-              {services.map((s) => (
-                <li key={s.name}>
-                  <a href={s.href} className="social-link">
-                    {s.name} <FiArrowUpRight />
+              {services.map((service) => (
+                <li key={service.name}>
+                  <a href={service.href} className="social-link">
+                    {service.name} <FiArrowUpRight />
                   </a>
                 </li>
               ))}
@@ -326,7 +306,7 @@ const Footer = () => {
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
-                    if (error) setError("");
+                    setError("");
                   }}
                   aria-invalid={!!error}
                   aria-describedby={error ? "nl-error" : undefined}
@@ -350,16 +330,19 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Giant wordmark */}
+        {/* Bada GreenTech aur uske neeche company ka poora naam */}
         <div className="wordmark" aria-hidden="true">
-          {WORDMARK.map((ch, i) => (
-            <span className="wm-char" key={i}>
-              <span>{ch}</span>
-            </span>
-          ))}
+          <div className="wm-row">
+            {brandLetters.map((letter, i) => (
+              <span className="wm-char" key={i}>
+                {/* har letter pichhle se thoda baad green hota hai */}
+                <span style={{ animationDelay: `${i * 0.25}s` }}>{letter}</span>
+              </span>
+            ))}
+          </div>
+          <div className="wm-sub">Solution Pvt Ltd</div>
         </div>
 
-        {/* Bottom bar */}
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} GreenTech Solution Private Limited. All rights reserved.</p>
 
@@ -367,14 +350,10 @@ const Footer = () => {
             <a href="#privacy">Privacy</a>
             <a href="#terms">Terms</a>
           </div>
-
-          {/* <button type="button" className="to-top" onClick={scrollToTop} aria-label="Back to top">
-            <FiArrowUp />
-          </button> */}
         </div>
       </div>
     </footer>
   );
 };
 
-export default Footer; 
+export default Footer;

@@ -1,3 +1,4 @@
+/* Agar Fraunces font project mein load nahi hai to neeche wali line uncomment karein */
 /* @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&display=swap"); */
 
 .footer {
@@ -15,7 +16,7 @@
   overflow: hidden;
 }
 
-/* ---------- Marquee ---------- */
+/* ---------- Chalti patti ---------- */
 .marquee {
   background: var(--lime);
   color: var(--bg);
@@ -48,15 +49,14 @@
   background: var(--bg);
 }
 
-/* ---------- Container ---------- */
 .footer-container {
   position: relative;
   max-width: 1200px;
   margin: 0 auto;
-  padding: clamp(56px, 8vw, 110px) 24px 28px;
+  padding: 32px 24px 28px; /* pehla number = upar ka gap */
 }
 
-/* ---------- CTA ---------- */
+/* ---------- Heading aur button ---------- */
 .footer-cta {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
@@ -113,7 +113,6 @@
 }
 
 .cta-btn:focus-visible,
-.to-top:focus-visible,
 .nl-field button:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;
@@ -140,7 +139,7 @@
   transform-origin: 0% 50%;
 }
 
-/* ---------- Grid ---------- */
+/* ---------- Columns ---------- */
 .footer-grid {
   display: grid;
   grid-template-columns: 1.4fr 0.8fr 0.8fr 1.3fr;
@@ -166,30 +165,26 @@
   margin-bottom: 12px;
 }
 
-/* brand */
-/* .footer-logo {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-  
-  border-radius: 16px;
-  padding: 8px;
-  margin-bottom: 18px;
-} */
+/* ---------- Logo aur contact ---------- */
 .footer-brand {
-  background: var(--bg); /* trick ke kaam karne ke liye zaroori */
+   margin-top: -90px; 
+  background: var(--bg); /* logo ka blend isi ki wajah se sahi dikhta hai */
 }
 
-.footer-logo {
+/* .footer-logo {
   width: auto;
   height: 120px;
-  padding: 0;
-  border-radius: 0;
+  filter: invert(1) hue-rotate(180deg) contrast(1.3);
+  mix-blend-mode: screen;
+} */
+.footer-logo {
+  display: block;
+  margin-bottom: -30px; /* pehle -18px tha */
+  width: auto;
+  height: 120px;
   filter: invert(1) hue-rotate(180deg) contrast(1.3);
   mix-blend-mode: screen;
 }
-
-
 .footer-brand p {
   color: var(--muted);
   line-height: 1.7;
@@ -199,7 +194,6 @@
 
 .big-phone {
   display: block;
-  
   font-weight: 700;
   font-size: 1.6rem;
   color: var(--text);
@@ -207,19 +201,26 @@
   margin-bottom: 6px;
 }
 
-.big-phone:hover,
-.mail-link:hover {
-  color: var(--lime);
-}
-
+/* .mail-link {
+  color: var(--muted);
+  text-decoration: none;
+  word-break: break-word;
+  font-size: 0.95rem;
+} */
 .mail-link {
+  display: block; /* har email alag line par */
+  margin-bottom: 6px;
   color: var(--muted);
   text-decoration: none;
   word-break: break-word;
   font-size: 0.95rem;
 }
+.big-phone:hover,
+.mail-link:hover {
+  color: var(--lime);
+}
 
-/* slide-up text links */
+/* ---------- Links ---------- */
 .slide-link {
   position: relative;
   display: inline-block;
@@ -262,7 +263,7 @@
   gap: 12px;
 }
 
-/* newsletter */
+/* ---------- Newsletter ---------- */
 .nl-text {
   color: var(--muted);
   line-height: 1.6;
@@ -339,17 +340,23 @@
   margin: 12px 0 0;
 }
 
-/* ---------- Giant wordmark ---------- */
+/* ---------- Bada GreenTech ---------- */
 .wordmark {
   display: flex;
-  justify-content: center;
-  margin-top: clamp(32px, 6vw, 72px);
+  flex-direction: column;
+  align-items: center;
+  margin-top:10px;
   font-family: "Fraunces", Georgia, serif;
   font-weight: 800;
-  font-size: clamp(3.6rem, 17.5vw, 16rem);
+  font-size: clamp(3.6rem, 14vw, 190px);
   line-height: 0.95;
   letter-spacing: -0.04em;
   user-select: none;
+}
+
+.wm-row {
+  display: flex;
+  justify-content: center;
 }
 
 .wm-char {
@@ -361,15 +368,36 @@
 .wm-char span {
   display: inline-block;
   color: var(--bg-soft);
+  animation: letter-green 5s ease-in-out infinite;
 }
 
-.wm-char:hover span {
-  color: var(--lime) !important;
+/* G se h tak ek-ek karke green, phir usi order mein wapas dark */
+@keyframes letter-green {
+  0%,
+  68%,
+  100% {
+    color: var(--bg-soft);
+  }
+  8%,
+  60% {
+    color: var(--lime);
+  }
 }
 
-/* ---------- Bottom ---------- */
+.wm-sub {
+  margin-top: 8px;
+  padding-left: 0.3em; /* letter spacing ke baad bhi text center rahe */
+  font-size: clamp(0.9rem, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Sabse neeche wali line ---------- */
 .footer-bottom {
-  position: relative;
   margin-top: 20px;
   padding-top: 24px;
   border-top: 1px solid var(--line);
@@ -400,26 +428,6 @@
   color: var(--lime);
 }
 
-.to-top {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--text);
-  display: grid;
-  place-items: center;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
-}
-
-.to-top:hover {
-  background: var(--lime);
-  color: var(--bg);
-  transform: translateY(-3px);
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -432,49 +440,7 @@
   border: 0;
 }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 960px) {
-  .footer-cta {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .footer-brand,
-  .footer-col:last-child {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 560px) {
-  .footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .to-top {
-    position: absolute;
-    right: 0;
-    top: 24px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .footer * {
-    transition: none !important;
-  }
-
-  .marquee-track {
-    overflow-x: auto;
-  }
-}
-/* =========================================
-   SOCIAL ICONS (real brand look)
-========================================= */
-
+/* ---------- Social icons ---------- */
 .social-icons {
   display: flex;
   align-items: center;
@@ -486,29 +452,22 @@
   position: relative;
   width: 48px;
   height: 48px;
-  border-radius: 14px;          /* app-icon jaisa rounded square */
+  border-radius: 14px;
   display: grid;
   place-items: center;
   font-size: 22px;
-  color: #ffffff;
-  border: none;
+  color: #fff;
   overflow: hidden;
-  box-shadow:
-    0 6px 14px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* glossy shine upar se */
+/* upar se halki chamak */
 .social-icons .soc::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(255, 255, 255, 0) 45%
-  );
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 45%);
   pointer-events: none;
 }
 
@@ -519,7 +478,6 @@
   transition: transform 0.3s ease;
 }
 
-/* ---------- Instagram: original gradient ---------- */
 .social-icons .soc-instagram {
   background: radial-gradient(
     circle at 30% 107%,
@@ -531,23 +489,16 @@
   );
 }
 
-/* ---------- Facebook ---------- */
 .social-icons .soc-facebook {
   background: linear-gradient(180deg, #1c8cff 0%, #1877f2 55%, #0f5fd1 100%);
 }
 
-/* ---------- LinkedIn ---------- */
 .social-icons .soc-linkedin {
   background: linear-gradient(180deg, #1a8ad1 0%, #0a66c2 55%, #084c92 100%);
 }
 
-/* ---------- Hover ---------- */
 .social-icons .soc:hover {
-  color: #ffffff;
   transform: translateY(-6px) scale(1.08);
-  box-shadow:
-    0 14px 26px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .social-icons .soc:hover svg {
@@ -566,7 +517,23 @@
   box-shadow: 0 14px 26px rgba(10, 102, 194, 0.5);
 }
 
-/* ---------- Mobile ---------- */
+/* ---------- Mobile aur tablet ---------- */
+@media (max-width: 960px) {
+  .footer-cta {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand,
+  .footer-col:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 600px) {
   .social-icons .soc {
     width: 44px;
@@ -575,6 +542,19 @@
   }
 }
 
+@media (max-width: 560px) {
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
 
+@media (prefers-reduced-motion: reduce) {
+  .footer * {
+    transition: none !important;
+  }
 
-
+  .marquee-track {
+    overflow-x: auto;
+  }
+}

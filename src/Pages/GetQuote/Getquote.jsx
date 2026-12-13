@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import "./Getquote.css";
 
-/* ⚠️ APNA LOGO YAHAN SE IMPORT HOGA — file ka sahi naam/path daal dena */
 import logo from "../../assets/logo.png";
 
 const THANKS_VISIBLE_MS = 4000; // thank you kitni der dikhe
@@ -26,7 +25,7 @@ const Getquote = () => {
     return () => timers.current.forEach(clearTimeout);
   }, []);
 
-  /* description box: jitna likho utna bada hota jaye */
+  
   const autoResize = () => {
     const el = descRef.current;
     if (!el) return;
@@ -68,7 +67,6 @@ const Getquote = () => {
       formData.append("subject", "New Quote Request");
       formData.append("from_name", "Green Tech Solution Website");
 
-      // Product details sirf email mein jayengi, form mein nahi dikhengi
       if (service?.name) {
         formData.append("selected_product", service.name);
       }

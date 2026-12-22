@@ -732,3 +732,86 @@
     width: 100%;
   }
 }
+
+
+
+/* Saari categories ek line mein */
+@media (min-width: 1101px) {
+  .gt-category-list {
+    flex-wrap: nowrap;
+    max-width: 1250px;
+    gap: 14px;
+  }
+
+  .gt-category-card {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+
+
+
+
+/* =========================================
+   SMALL SCREEN SLIDER
+========================================= */
+@media (max-width: 768px) {
+  .gt-services,
+  .gt-service-products,
+  .gt-category-list,
+  .gt-service-grid {
+    min-width: 0 !important;
+    box-sizing: border-box;
+  }
+
+  .gt-category-list,
+  .gt-service-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .gt-category-list {
+    gap: 10px;
+    padding: 10px 2px 16px;
+  }
+
+  .gt-category-card {
+    flex: 0 0 130px !important;
+    width: 130px !important;
+    scroll-snap-align: start;
+  }
+
+  .gt-service-grid {
+    gap: 14px;
+    padding: 10px 2px 20px;
+  }
+
+  .gt-service-card {
+    flex: 0 0 46% !important;
+    scroll-snap-align: start;
+  }
+
+  .gt-no-products {
+    flex: 0 0 100% !important;
+  }
+
+  .gt-category-list::-webkit-scrollbar,
+  .gt-service-grid::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .gt-service-card {
+    flex-basis: 82% !important; /* agla card thoda dikhega */
+  }
+}

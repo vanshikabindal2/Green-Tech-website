@@ -34,7 +34,7 @@ const products = [
   },
   {
     id: 3,
-    name: "Natural-vertical-green-garden",
+    name: "Natural-Vertical-Green-Garden",
     image: verticalgarden9,
     description:
       "Premium indoor vertical garden featuring natural plants, integrated LED grow lights, and elegant modern design for interiors.",
@@ -43,7 +43,7 @@ const products = [
   },
   {
     id: 4,
-    name: "Urban-plants-vertical-garden",
+    name: "Urban-Plants-Vertical-Garden",
     image: verticalgarden10,
     description:
       "Modular PVC pots mounted on durable wire frames, offering lightweight structure, easy installation, simple maintenance.",
@@ -52,7 +52,7 @@ const products = [
   },
   {
     id: 5,
-    name: "Muhil-Artifical-Garden-Wall-Mat",
+    name: "Artifical-Garden-Wall-Mat",
     image: artifical_verticalgarden8,
     description:
       "Pre-planted modular bio panels for quick installation and beautiful green walls within hours.",
@@ -61,8 +61,8 @@ const products = [
   },
   {
     id: 6,
-    name: "Artifical-Vertical-Bio-Wall",
-    image: artifical_verticalgarden9,
+    name: "Artifical Vertical Bio Wall",
+    image: 'https://www.chhajedgarden.com/cdn/shop/products/81o0ujtg8zl._sl1280__6_1245x700.jpg?v=1618551376',
     description:
       "Zero-maintenance artificial grass walls with decorative flowers and lasting greenery for modern spaces.",
     price: "₹180",
@@ -70,7 +70,7 @@ const products = [
   },
   {
     id: 7,
-    name: "Artifical-Wall-Grass",
+    name: "Artifical Wall Work",
     image: artifical_verticalgarden12,
     description:
       "Artificial grass wall featuring durable materials, elegant greenery, and a beautiful finish for exterior spaces.",

@@ -11,16 +11,24 @@ import office3 from "../../assets/office3.jpeg";
 import office4 from "../../assets/office4.jpeg";
 import office5 from "../../assets/office5.jpeg";
 import office6 from "../../assets/office6.jpeg";
+import mistingsystem21 from '../../assets/mistingsystem21.jpg'
+import mistingsystem22 from '../../assets/mistingsystem22.jpg'
+import mistingsystem18 from '../../assets/mistingsystem18.jpg'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const projects = [
   { id: 1, image: office1, title: "Vertical Outdoor Wall Garden" },
   { id: 2, image: office2, title: "Indoor Living Wall" },
+  { id: 7, image:mistingsystem21, title: "Roof Misting System" },
   { id: 3, image: office3, title: "Vertical Indoor Wall Garden" },
   { id: 4, image: office4, title: "Modern Green Wall" },
+    { id: 9, image:mistingsystem18, title: "Roof Fogging System" },
+
   { id: 5, image: office5, title: "Dust Suppression" },
   { id: 6, image: office6, title: "Control Dust, Breathe Clean Air" },
+    { id: 8, image:mistingsystem22, title: "Roof Spray Cooling System" },
+
 ];
 
 const TOTAL = projects.length;

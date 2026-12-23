@@ -815,3 +815,47 @@
     flex-basis: 82% !important; /* agla card thoda dikhega */
   }
 }
+
+/* Card counting number */
+.gt-card-number {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+.gt-contact-button {
+  display: inline-block;
+  padding: 14px 30px;
+  background: #16a34a;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.25);
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gt-contact-button:hover {
+  background: #15803d;
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(22, 163, 74, 0.35);
+}
+
+.gt-contact-button:active {
+  transform: translateY(0);
+}

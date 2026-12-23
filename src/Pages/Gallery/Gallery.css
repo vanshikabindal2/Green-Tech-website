@@ -21,9 +21,10 @@
 .projects-heading h1 {
   font-size: clamp(38px, 5vw, 72px);
   font-weight: 800;
+  line-height: 2.2;
   color: #111827;
   letter-spacing: -2px;
-  margin: 0 0 12px;
+  margin: 0 0 16px;
 }
 
 .hw-wrap,

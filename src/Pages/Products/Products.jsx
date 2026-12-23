@@ -4,14 +4,7 @@ import React from "react";
 import "./Products.css";
 import { Link } from "react-router-dom";
 
-// import outdoorwall from "../../assets/outdoorwall.jpg";
-// import indoorwall from "../../assets/indoorwall.jpg";
-// import pvcplanter from "../../assets/pvcplanter.jpg";
-// import greenwall from "../../assets/greenwall.jpg";
-// import biopanel from "../../assets/biopanel.jpg";
-// import artificialgrass from "../../assets/artificialgrass.jpg";
-// import terracegarden from "../../assets/terracegarden.jpg";
-// import herowall from "../../assets/herowall.jpg";
+
 import mistingsystem5 from '../../assets/mistingsystem5.jpg'
 import artifical_verticalgarden8 from '../../assets/artifical-verticalgarden8.webp'
 import artifical_verticalgarden9 from '../../assets/artifical-verticalgarden9.jpg'

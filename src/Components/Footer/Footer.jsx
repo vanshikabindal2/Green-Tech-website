@@ -43,7 +43,8 @@ const phones = [
   { label: "(+91)-9911303925", number: "+919911303925" },
 ];
 
-const emails = ["office.printextsolution@gmail.com", "kumar.printextsolution@gmail.com"];
+const emails = [  "Kumar.greentechsolution@gmail.com",
+  "Office.greentechsolution@gmail.com", ];
 
 // Yahan apne asli social links daalein
 const socials = [

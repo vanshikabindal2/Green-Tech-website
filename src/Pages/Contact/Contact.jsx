@@ -11,8 +11,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const ADDRESS =
   "12 - B, KH No-34/24, Dilip Vihar, Nilothi Extt, Delhi, West New Delhi - 110041, Delhi, India";
 const EMAILS = [
-  "office.printextsolution@gmail.com",
-  "kumar.printextsolution@gmail.com", 
+  "Kumar.greentechsolution@gmail.com",
+  "Office.greentechsolution@gmail.com", 
 ];
 const PHONES = [
   "(+91)-9990154546",

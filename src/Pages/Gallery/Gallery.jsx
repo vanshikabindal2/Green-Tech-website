@@ -380,6 +380,7 @@ const Gallery = () => {
             <Word text="Our" /> <Word text="Latest" className="hl" />{" "}
             <Word text="Projects" />
           </h1>
+          <br />
           <p>
             Showcase of beautiful green walls we've created for homes and
             businesses.

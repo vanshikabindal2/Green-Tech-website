@@ -843,7 +843,7 @@ const Service = () => {
                   <Detail icon="📐" label="Product Details" value={s.coverage} />
                 </div>
 
-                <Link to="/misting-system" className="gt-quote-button">Get Quote ↗</Link>
+                <Link to="/getquote" className="gt-quote-button">Get Quote ↗</Link>
               </div>
             </div>
           ))}

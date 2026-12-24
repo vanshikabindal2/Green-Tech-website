@@ -14,6 +14,7 @@ import Service from "./Pages/Service/Service";
 import Getquote from "./Pages/GetQuote/Getquote";
 import Gallery from "./Pages/Gallery/Gallery";
 import WhatsAppWidget from "./Components/WhatsAppWidget/WhatsAppWidget";
+import VerticalGarden from './Pages/VerticalGarden/VerticalGarden'
 function App() {
   const location = useLocation();
 
@@ -33,7 +34,7 @@ function App() {
         <Route path="/getquote" element={<Getquote />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/misting-system" element={<MistingSystem />} />
-
+        <Route path="/vertical-garden" element={<VerticalGarden />} />
       </Routes>
 
       <Footer />

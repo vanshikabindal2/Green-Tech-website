@@ -1,7 +1,7 @@
 import React from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Preloader from "./Components/Preloader/Preloader";
-
+import MistingSystem from './Pages/MistingSystem/MistingSystem'
 import Scroll from "./Components/Scroll/Scroll";
 import Navbar from "./Components/Navbar/Navbar";
 import Footer from "./Components/Footer/Footer";
@@ -32,6 +32,8 @@ function App() {
         <Route path="/service" element={<Service />} />
         <Route path="/getquote" element={<Getquote />} />
         <Route path="/gallery" element={<Gallery />} />
+        <Route path="/misting-system" element={<MistingSystem />} />
+
       </Routes>
 
       <Footer />

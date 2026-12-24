@@ -51,10 +51,7 @@ import artificial11 from '../../assets/artifical-verticalgarden11.jpg'
 import artificial13 from '../../assets/artifical-verticalgarden13.webp'
 
 import office6 from '../../assets/office6.jpeg'
-import indoorwall from "../../assets/indoorwall.jpg";
-import outdoorwall from "../../assets/outdoorwall.jpg";
-import herowall from "../../assets/herowall.jpg";
-import artificialgrass from "../../assets/artificialgrass.jpg";
+
 
 const categories = [
   { id: "misting", icon: "💧", title: "Misting Systems", color: "cat-green" },
@@ -846,7 +843,7 @@ const Service = () => {
                   <Detail icon="📐" label="Product Details" value={s.coverage} />
                 </div>
 
-                <Link to="/getquote" className="gt-quote-button">Get Quote ↗</Link>
+                <Link to="/misting-system" className="gt-quote-button">Get Quote ↗</Link>
               </div>
             </div>
           ))}

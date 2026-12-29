@@ -419,7 +419,7 @@ const services = [
     category: "cooling",
     name: "Roof Mist Cooling System",
     image: mistingsystem18,
-    price: "₹93,500",
+    price: "₹93,000",
     unit: "Piece",
      pressure: "High Pressure",
     coverage: "50-1500 sq",

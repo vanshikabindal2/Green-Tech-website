@@ -64,7 +64,7 @@ const products = [
     id: 6,
     name: "Commerical Vertical Garden",
     image:
-      "https://ulandgreen.com/wp-content/uploads/2026/05/artificial-vertical-garden-guide-for-commercial-projects.jpg",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcCmZEdJYSkt087dFURBvtf4ybXlW8lPSqJYeh6wXoJg&s=10",
     description:
       "Low-maintenance artificial greenery walls with decorative foliage and flowers for modern spaces.",
     price: "₹650",

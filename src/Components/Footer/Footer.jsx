@@ -36,6 +36,8 @@ const services = [
   { name: "Dust Suppression", href: "/service" },
   { name: "Mist Cooling", href: "/service" },
   { name: "Outdoor Cooling", href: "/service" },
+  { name: "Vertical Garden", href: "/service" },
+
 ];
 
 const phones = [

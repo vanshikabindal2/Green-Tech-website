@@ -52,7 +52,7 @@ const products = [
   },
   {
     id: 5,
-    name: "Outdoor Vertical Garden",
+    name: "Outdoor & Indoor Vertical Garden",
     image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTasSsorVTzEnmDSZxUM1tEJR8QQPC39lFBrID5VT_Pnd8Oa_NeCcTRNEA&s=10',
     description:
       "Pre-designed modular green panels for quick installation and beautiful green walls in indoor and outdoor spaces.",
@@ -83,13 +83,13 @@ const products = [
   },
   {
     id: 8,
-    name: "Residence Vertical Garden",
+    // name: "Residence Vertical Garden",
+    name: "Artifical Vertical Garden",
     image: 'https://5.imimg.com/data5/SELLER/Default/2025/6/521589482/AR/VM/HW/11989937/vertical-gardening-services-500x500.jpg',
-    description:
-      "Natural outdoor vertical garden with lush plants, premium planters and professional installation.",
+    description:"Artificial vertical garden with realistic greenery, premium artificial plants, low-maintenance spaces.",
     price: "₹600",
     unit: "per sq ft",
-    category: "vertical-garden",
+    category: "artifical-garden",
   },
 ];
 
@@ -134,10 +134,23 @@ const Products = () => {
                 >
                   Get Quote
                 </Link>
+{/* <Link
+  to={
+    product.category === "misting"
+      ? "/misting-system"
+      : "/vertical-garden"
+  }
+  state={{ service: product }}
+  className="more-btn"
+>
+  More →
+</Link> */}
 <Link
   to={
     product.category === "misting"
       ? "/misting-system"
+      : product.category === "artifical-garden"
+      ? "/artifical-garden"
       : "/vertical-garden"
   }
   state={{ service: product }}
